@@ -27,7 +27,7 @@ use Fusio\Engine\ConfigurableInterface;
 use Fusio\Engine\Connection\PingableInterface;
 use Fusio\Engine\Form\Builder;
 use Fusio\Engine\Form\Container;
-use Fusio\Engine\Form\Element\Collection;
+use Fusio\Model\Common\FormElementCollection;
 use Fusio\Engine\Parameters;
 
 /**
@@ -49,7 +49,7 @@ class MemcacheTest extends MemcacheTestCase
 
         $connection = $connectionFactory->getConnection($config);
 
-        $this->assertInstanceOf(\Memcache::class, $connection);
+        $this->assertInstanceOf(\Memcached::class, $connection);
 
         $connection->add('foo', 'bar');
 
@@ -70,7 +70,7 @@ class MemcacheTest extends MemcacheTestCase
 
         $elements = $builder->getForm()->getElements();
         $this->assertEquals(1, count($elements));
-        $this->assertInstanceOf(Collection::class, $elements[0]);
+        $this->assertInstanceOf(FormElementCollection::class, $elements[0]);
     }
 
     public function testPing(): void

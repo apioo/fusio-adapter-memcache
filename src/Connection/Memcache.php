@@ -26,6 +26,7 @@ use Fusio\Engine\ConnectionAbstract;
 use Fusio\Engine\Form\BuilderInterface;
 use Fusio\Engine\Form\ElementFactoryInterface;
 use Fusio\Engine\ParametersInterface;
+use Memcached;
 
 /**
  * Memcache
@@ -41,9 +42,9 @@ class Memcache extends ConnectionAbstract implements PingableInterface
         return 'Memcache';
     }
 
-    public function getConnection(ParametersInterface $config): \Memcache
+    public function getConnection(ParametersInterface $config): Memcached
     {
-        $memcache = new \Memcache();
+        $memcached = new Memcached();
         $hosts = $config->get('host');
 
         if (is_array($hosts)) {
@@ -57,21 +58,21 @@ class Memcache extends ConnectionAbstract implements PingableInterface
                     $port = 11211;
                 }
 
-                $memcache->addServer($ip, $port);
+                $memcached->addServer($ip, $port);
             }
         }
 
-        return $memcache;
+        return $memcached;
     }
 
     public function configure(BuilderInterface $builder, ElementFactoryInterface $elementFactory): void
     {
-        $builder->add($elementFactory->newCollection('host', 'Host', 'Comma seperated list of [ip]:[port] i.e. <code>192.168.2.18:11211,192.168.2.19:11211</code>'));
+        $builder->add($elementFactory->newCollection('host', 'Host', 'text', 'Comma seperated list of [ip]:[port] i.e. <code>192.168.2.18:11211,192.168.2.19:11211</code>'));
     }
 
     public function ping(mixed $connection): bool
     {
-        if ($connection instanceof \Memcache) {
+        if ($connection instanceof Memcached) {
             return $connection->getVersion() !== false;
         } else {
             return false;
