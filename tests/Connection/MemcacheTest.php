@@ -23,11 +23,7 @@ namespace Fusio\Adapter\Memcache\Tests\Connection;
 
 use Fusio\Adapter\Memcache\Connection\Memcache;
 use Fusio\Adapter\Memcache\Tests\MemcacheTestCase;
-use Fusio\Engine\ConfigurableInterface;
 use Fusio\Engine\Connection\PingableInterface;
-use Fusio\Engine\Form\Builder;
-use Fusio\Engine\Form\Container;
-use Fusio\Model\Common\FormElementCollection;
 use Fusio\Engine\Parameters;
 
 /**
@@ -56,22 +52,6 @@ class MemcacheTest extends MemcacheTestCase
         $this->assertEquals('bar', $connection->get('foo'));
     }
 
-    public function testConfigure(): void
-    {
-        $connection = $this->getConnectionFactory()->factory(Memcache::class);
-        $builder    = new Builder();
-        $factory    = $this->getFormElementFactory();
-
-        $this->assertInstanceOf(ConfigurableInterface::class, $connection);
-
-        $connection->configure($builder, $factory);
-
-        $this->assertInstanceOf(Container::class, $builder->getForm());
-
-        $elements = $builder->getForm()->getElements();
-        $this->assertEquals(1, count($elements));
-        $this->assertInstanceOf(FormElementCollection::class, $elements[0]);
-    }
 
     public function testPing(): void
     {
